@@ -1,0 +1,22 @@
+name = "nest-nibble"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# index.html + nn-cloudflare.js ada di folder ./public
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nest-nibble-db"
+database_id = "058828b2-3f91-4ccf-b33e-034f7de30218"
+
+[vars]
+OWNER_EMAIL = "laporannestandnibble@gmail.com"
+MAIL_FROM   = "Nest & Nibble <onboarding@resend.dev>"
+
+# Rahasia (dipasang lewat perintah, bukan ditulis di sini):
+#   RESEND_API_KEY  -> kunci email dari resend.com
