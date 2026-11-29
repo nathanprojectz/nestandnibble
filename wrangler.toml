@@ -1,0 +1,25 @@
+name = "nest-nibble"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# index.html + nn-cloudflare.js harus ada di folder ./public
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "nest-nibble-db"
+database_id = "058828b2-3f91-4ccf-b33e-034f7de30218"
+
+[vars]
+OWNER_EMAIL = "laporannestandnibble@gmail.com"
+MAIL_FROM   = "Nest & Nibble <onboarding@resend.dev>"
+# Isi dari Cloudflare Zero Trust (lihat PANDUAN.md langkah 4):
+TEAM_DOMAIN = ""   # contoh: namatim.cloudflareaccess.com
+POLICY_AUD  = ""   # AUD tag aplikasi Access
+
+# Rahasia (jangan ditulis di sini):
+#   npx wrangler secret put RESEND_API_KEY
